@@ -18,6 +18,9 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				cairo: ['Cairo', 'sans-serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -26,7 +29,8 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					hover: 'hsl(var(--primary-hover))'
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
@@ -61,6 +65,17 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				chat: {
+					bg: 'hsl(var(--chat-bg))',
+					'bubble-sent': 'hsl(var(--chat-bubble-sent))',
+					'bubble-received': 'hsl(var(--chat-bubble-received))',
+					'input-bg': 'hsl(var(--chat-input-bg))'
+				},
+				status: {
+					online: 'hsl(var(--online))',
+					offline: 'hsl(var(--offline))',
+					typing: 'hsl(var(--typing))'
 				}
 			},
 			borderRadius: {
