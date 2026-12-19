@@ -66,11 +66,20 @@ export const ContactList = ({
             return (
               <div
                 key={contact.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
                 className={cn(
-                  "flex items-center space-x-3 space-x-reverse p-3 rounded-lg cursor-pointer transition-colors hover:bg-muted/50",
+                  "flex items-center space-x-3 space-x-reverse p-3 rounded-lg cursor-pointer transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isSelected && "bg-muted"
                 )}
                 onClick={() => onContactSelect(contact)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onContactSelect(contact);
+                  }
+                }}
               >
                 <div className="relative">
                   <Avatar className="h-12 w-12">
