@@ -78,7 +78,7 @@ export const ChatWindow = ({ contact, messages, currentUser }: ChatWindowProps) 
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
@@ -126,13 +126,13 @@ export const ChatWindow = ({ contact, messages, currentUser }: ChatWindowProps) 
         </div>
 
         <div className="flex items-center space-x-2 space-x-reverse">
-          <Button variant="ghost" size="icon" className="h-9 w-9">
+          <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="مكالمة صوتية">
             <Phone className="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="icon" className="h-9 w-9">
+          <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="مكالمة فيديو">
             <Video className="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="icon" className="h-9 w-9">
+          <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="المزيد من الخيارات">
             <MoreVertical className="h-4 w-4" />
           </Button>
         </div>
@@ -182,7 +182,7 @@ export const ChatWindow = ({ contact, messages, currentUser }: ChatWindowProps) 
       {/* منطقة كتابة الرسائل */}
       <div className="p-4 border-t border-border bg-card">
         <div className="flex items-end space-x-2 space-x-reverse">
-          <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0">
+          <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0" aria-label="إرفاق ملف">
             <Paperclip className="h-4 w-4" />
           </Button>
           
@@ -190,15 +190,16 @@ export const ChatWindow = ({ contact, messages, currentUser }: ChatWindowProps) 
             <Input
               value={messageText}
               onChange={(e) => setMessageText(e.target.value)}
-              onKeyPress={handleKeyPress}
+              onKeyDown={handleKeyDown}
               placeholder="اكتب رسالة..."
-              className="bg-chat-input-bg border-border pr-12 resize-none min-h-[40px] max-h-[120px]"
+              className="bg-chat-input-bg border-border pl-12 resize-none min-h-[40px] max-h-[120px]"
               dir="rtl"
             />
             <Button 
               variant="ghost" 
               size="icon" 
               className="absolute left-1 top-1/2 transform -translate-y-1/2 h-8 w-8"
+              aria-label="إضافة رمز تعبيري"
             >
               <Smile className="h-4 w-4" />
             </Button>
@@ -209,6 +210,7 @@ export const ChatWindow = ({ contact, messages, currentUser }: ChatWindowProps) 
             disabled={!messageText.trim()}
             className="h-10 w-10 shrink-0 bg-primary hover:bg-primary-hover"
             size="icon"
+            aria-label="إرسال الرسالة"
           >
             <Send className="h-4 w-4" />
           </Button>
